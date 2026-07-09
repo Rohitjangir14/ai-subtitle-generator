@@ -1,220 +1,288 @@
 1
-00:00:00,000 --> 00:00:06,800
-In this class, you learn about the state of the art and also practice implementing machine
+00:00:00,000 --> 00:00:04,220
+H Director Action
 
 2
-00:00:06,800 --> 00:00:09,280
-learning algorithms yourself.
+00:00:22,700 --> 00:00:23,500
+スティック
 
 3
-00:00:09,280 --> 00:00:13,760
-You learn about the most important machine learning algorithms, some of which are exactly
+00:00:23,660 --> 00:00:25,500
+extremely important
 
 4
-00:00:13,760 --> 00:00:19,320
-what's being used in large AI or large tech companies today, and you get sense of what
+00:00:26,040 --> 00:00:27,920
+なぜ もっといい
 
 5
-00:00:19,320 --> 00:00:22,640
-is the state of the art in AI.
+00:00:28,760 --> 00:00:29,960
+全人は
 
 6
-00:00:22,640 --> 00:00:27,560
-Beyond learning the algorithms though, in this class, you also learn all the important
+00:00:30,000 --> 00:00:31,840
+ただ決まんない
 
 7
-00:00:27,560 --> 00:00:32,680
-practical tips and tricks for making them perform well, and you get to implement them
+00:00:31,840 --> 00:00:35,000
+It doesn't matter if it's Sunday
 
 8
-00:00:32,680 --> 00:00:36,040
-and see how they work for yourself.
+00:00:36,600 --> 00:00:38,000
+鏡の鏡
 
 9
-00:00:36,040 --> 00:00:40,320
-So why is machine learning so widely used today?
+00:00:38,000 --> 00:00:39,700
+横のようで一番
 
 10
-00:00:40,320 --> 00:00:45,320
-Machine learning had grown up as a subfield of AI or artificial intelligence.
+00:00:39,700 --> 00:00:41,140
+軽く届かない
 
 11
-00:00:45,320 --> 00:00:49,200
-We wanted to build intelligent machines, and it turns out that there are a few big
+00:00:41,140 --> 00:00:43,680
+愛を込めるのだったで
 
 12
-00:00:49,200 --> 00:00:53,560
-of things that we could program a machine to do, such as how to find the shortest path
+00:00:44,680 --> 00:00:47,160
+じっつあすすまたで
 
 13
-00:00:53,560 --> 00:00:56,280
-from A to B, like in your GPS.
+00:00:48,860 --> 00:00:50,340
+私の最後は
 
 14
-00:00:56,280 --> 00:01:01,520
-But for the most part, we just did not know how to write an explicit program to do many
+00:00:50,340 --> 00:00:51,820
+あなたが見え
 
 15
-00:01:01,520 --> 00:01:06,920
-of the more interesting things, such as perform web search, recognize human speech, diagnose
+00:00:51,820 --> 00:00:53,380
+あなたとこのまま
 
 16
-00:01:06,920 --> 00:01:10,600
-diseases from X-rays, or build a self-driving car.
+00:00:53,380 --> 00:00:54,600
+おさればするよ
 
 17
-00:01:10,600 --> 00:01:16,440
-The only way we knew how to do these things was to have a machine learn to do it by
+00:00:54,600 --> 00:00:57,440
+一瞬の街は
 
 18
-00:01:16,440 --> 00:01:17,440
-itself.
+00:00:57,800 --> 00:01:00,620
+死ぬのがいいのだ
 
 19
-00:01:17,440 --> 00:01:23,160
-For me, when I found it and was leading the Google Brain team, I worked on problems like
+00:01:00,620 --> 00:01:02,480
+サウンドの飯より
 
 20
-00:01:23,160 --> 00:01:29,040
-speech recognition, computer vision for Google Maps review images, and advertising.
+00:01:02,480 --> 00:01:04,000
+あんたがええのよ
 
 21
-00:01:29,040 --> 00:01:35,080
-Or leading AI by two, I worked on everything from AI for augmented reality to combating
+00:01:04,000 --> 00:01:05,480
+あんたとこのまま
 
 22
-00:01:35,080 --> 00:01:39,000
-payment forward to leading a self-driving car team.
+00:01:05,480 --> 00:01:06,880
+おさればするよ
 
 23
-00:01:39,000 --> 00:01:44,560
-Most recently, at LANN AI, AI find an established university up and gain to work on AI applications
+00:01:06,880 --> 00:01:09,640
+一瞬の街は
 
 24
-00:01:44,560 --> 00:01:50,160
-in manufacturing, large-scale agriculture, healthcare e-commerce, and other problems.
+00:01:09,640 --> 00:01:12,900
+死ぬのがいいのだ
 
 25
-00:01:50,160 --> 00:01:54,640
-Today, there are hundreds of thousands, perhaps millions of people working on machine learning
+00:01:12,900 --> 00:01:14,640
+それでもときとき
 
 26
-00:01:54,640 --> 00:01:59,800
-applications who could tell you still no stories about their work with machine learning.
+00:01:14,640 --> 00:01:16,080
+うえつくま
 
 27
-00:01:59,800 --> 00:02:04,400
-When you've learned these skills, I hope that you too will find it great fun to dabble
+00:01:16,080 --> 00:01:17,760
+心でものおらの
 
 28
-00:02:04,400 --> 00:02:09,040
-in exciting different applications and maybe even different industries.
+00:01:17,760 --> 00:01:18,960
+のおしたみすま
 
 29
-00:02:09,040 --> 00:02:13,960
-In fact, I find it hard to think of any industry that machine learning is unlikely to touch
+00:01:18,960 --> 00:01:20,480
+スペイペイ
 
 30
-00:02:13,960 --> 00:02:18,480
-in a significant way now and in the near future.
+00:01:20,480 --> 00:01:22,280
+愛がたばじゃ
 
 31
-00:02:18,480 --> 00:02:24,200
-I think even further into the future, many people, including me, are excited about the
+00:01:22,280 --> 00:01:23,620
+ペイペイ
 
 32
-00:02:24,200 --> 00:02:28,960
-AI dream of someday building machines as intelligence as you or me.
+00:01:24,620 --> 00:01:25,620
+薄いなって
 
 33
-00:02:28,960 --> 00:02:34,200
-This is sometimes called artificial general intelligence or AI.
+00:01:25,620 --> 00:01:27,620
+初めて気がつかなんて
 
 34
-00:02:34,200 --> 00:02:39,520
-I think AI has been overhyped and was still a long way away from that goal.
+00:01:27,620 --> 00:01:29,620
+そんなださいことも
 
 35
-00:02:39,520 --> 00:02:45,320
-I don't know if it'll take 50 years or 500 years or longer to get there, but most AI
+00:01:29,620 --> 00:01:31,620
+知らないのよ
 
 36
-00:02:45,320 --> 00:02:51,120
-researchers believe that the best way to get closer to what that goal is by using learning
+00:01:31,620 --> 00:01:32,620
+Goodbye
 
 37
-00:02:51,120 --> 00:02:56,320
-algorithms, maybe once that takes some inspiration from how the human brain works.
+00:01:32,620 --> 00:01:34,620
+本当に合わせ
 
 38
-00:02:56,320 --> 00:03:01,920
-You also hear a little more about this quest for AGI later in this course.
+00:01:34,620 --> 00:01:35,620
+Goodbye
 
 39
-00:03:01,920 --> 00:03:08,400
-According to a study by McKinsey, AI and machine learning is estimated to create an additional
+00:01:35,620 --> 00:01:37,620
+ペイペイペイ
 
 40
-00:03:08,400 --> 00:03:14,320
-13 trillion US dollars of value annually by the year 2013.
+00:01:37,620 --> 00:01:38,620
+私の最後は
 
 41
-00:03:14,320 --> 00:03:18,640
-Even though machine learning is already creating tremendous amounts of value in the software
+00:01:38,620 --> 00:01:40,620
+あなたが見え
 
 42
-00:03:18,640 --> 00:03:25,440
-industry, I think there could be even vastly greater value that is yet to be created outside
+00:01:40,620 --> 00:01:41,620
+あなたとこのまま
 
 43
-00:03:25,440 --> 00:03:31,720
-the software industry, in sectors such as retail, travel, transportation, automotive, materials,
+00:01:41,620 --> 00:01:42,620
+おさればするよ
 
 44
-00:03:31,720 --> 00:03:34,760
-manufacturing and so on.
+00:01:42,620 --> 00:01:44,620
+一瞬の街は
 
 45
-00:03:34,760 --> 00:03:39,920
-Because of the massive untouched opportunities across so many different sectors, today
+00:01:44,620 --> 00:01:47,620
+死ぬのがいいのだ
 
 46
-00:03:39,920 --> 00:03:45,000
-there is a vast, unfulfilled demand for this skill set.
+00:01:47,620 --> 00:01:50,620
+サウンドの飯より
 
 47
-00:03:45,000 --> 00:03:49,560
-That's why this is such a great time to be learning about machine learning.
+00:01:50,620 --> 00:01:52,620
+あんたがええのよ
 
 48
-00:03:49,560 --> 00:03:54,840
-If you find machine learning applications exciting, I hope you stick with me through this
+00:01:52,620 --> 00:01:54,120
+あんたとこのまま
 
 49
-00:03:54,840 --> 00:03:55,840
-course.
+00:01:54,120 --> 00:01:55,620
+おさればするよ
 
 50
-00:03:55,840 --> 00:04:01,400
-I can almost guarantee that you find mastering these skills worthwhile.
+00:01:55,620 --> 00:01:57,620
+一瞬の街は
 
 51
-00:04:01,400 --> 00:04:08,160
-In the next video, we'll look at a more formal definition of what is machine learning.
+00:01:57,620 --> 00:02:00,620
+死ぬのがいいのだ
 
 52
-00:04:08,160 --> 00:04:14,160
-And we'll begin to talk about the main types of machine learning problems and algorithms.
+00:02:23,620 --> 00:02:26,620
+私の最後は
 
 53
-00:04:14,160 --> 00:04:20,160
-You pick up some of the main machine learning terminology and start to get a sense of what
+00:02:26,620 --> 00:02:28,620
+あなたが見え
 
 54
-00:04:20,160 --> 00:04:25,200
-are the different algorithms and when each one might be appropriate.
+00:02:28,620 --> 00:02:30,620
+あなたとこのまま
 
 55
-00:04:25,200 --> 00:04:27,680
-So let's go on to the next video.
+00:02:30,620 --> 00:02:31,620
+おさればするよ
+
+56
+00:02:31,620 --> 00:02:33,620
+一瞬の街は
+
+57
+00:02:33,620 --> 00:02:37,620
+死ぬのがいいのだ
+
+58
+00:02:37,620 --> 00:02:39,620
+サウンドの飯より
+
+59
+00:02:39,620 --> 00:02:41,620
+あんたがええのよ
+
+60
+00:02:41,620 --> 00:02:42,620
+あんたとこのまま
+
+61
+00:02:42,620 --> 00:02:43,620
+おさればするよ
+
+62
+00:02:43,620 --> 00:02:45,620
+一瞬の街は
+
+63
+00:02:45,620 --> 00:02:47,620
+一瞬の街は
+
+64
+00:02:47,620 --> 00:02:49,620
+死ぬのがいいのだ
+
+65
+00:02:49,620 --> 00:02:51,620
+それでもときとき
+
+66
+00:02:51,620 --> 00:02:53,620
+わざかま
+
+67
+00:02:53,620 --> 00:02:54,620
+そんなさえの
+
+68
+00:02:54,620 --> 00:02:55,620
+はもう
+
+69
+00:02:55,620 --> 00:02:56,620
+えらないのよ
+
+70
+00:02:56,620 --> 00:02:57,620
+バイバイ
+
+71
+00:02:57,620 --> 00:02:58,620
+I love you
+
+72
+00:02:58,620 --> 00:03:00,620
+Stay with your baby
 

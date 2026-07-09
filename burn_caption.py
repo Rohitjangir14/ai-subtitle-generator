@@ -7,6 +7,7 @@ def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
 
     command = [
         ffmpeg_path,
+        "-y",
         "-i",
         video_path,
         "-vf",
