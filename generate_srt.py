@@ -1,9 +1,24 @@
 import whisper
 import srt
+import torch
 from datetime import timedelta
 
-def transcribe(audio_path):
-    model=whisper.load_model("base")
+# Limit CPU threads to reduce memory usage on Streamlit Cloud
+torch.set_num_threads(1)
+
+try:
+    import streamlit as st
+    @st.cache_resource
+    def load_whisper_model_cached(model_name):
+        return whisper.load_model(model_name)
+except ImportError:
+    st = None
+
+def transcribe(audio_path, model_name="base"):
+    if st is not None and st.runtime.exists():
+        model = load_whisper_model_cached(model_name)
+    else:
+        model = whisper.load_model(model_name)
     result = model.transcribe(audio_path)
     return result
 

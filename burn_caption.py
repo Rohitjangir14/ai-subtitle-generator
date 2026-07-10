@@ -31,10 +31,11 @@ def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
 
     try:
         subprocess.run(command, check=True)
-        print("\n✅ Subtitle burned successfully!")
+        print("\nSubtitle burned successfully!")
 
     except subprocess.CalledProcessError as e:
-        print(f"\n❌ FFmpeg failed ({e.returncode})")
+        print(f"\nFFmpeg failed ({e.returncode})")
+        raise e
 
 
 if __name__ == "__main__":

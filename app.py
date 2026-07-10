@@ -24,8 +24,8 @@ uploaded_video = st.file_uploader(
 )
 
 model_name = st.selectbox(
-    "Whisper Model",
-    ["base"],
+    "Whisper Model (tiny is recommended for fast & low-memory environments)",
+    ["tiny", "base"],
     index=0
 )
 
@@ -45,56 +45,59 @@ if generate and uploaded_video:
     progress = st.progress(0)
     status = st.empty()
 
-    status.info("Extracting audio...")
-    audio_path = "audio/sample_audio.wav"
-    extract_audio(video_path, audio_path)
-    progress.progress(25)
+    try:
+        status.info("Extracting audio...")
+        audio_path = "audio/sample_audio.wav"
+        extract_audio(video_path, audio_path)
+        progress.progress(25)
 
-    status.info("Transcribing audio...")
-    result = transcribe(audio_path)
-    progress.progress(55)
+        status.info(f"Transcribing audio with Whisper '{model_name}' model...")
+        result = transcribe(audio_path, model_name=model_name)
+        progress.progress(55)
 
-    status.info("Generating subtitle file...")
-    srt_text = convert_in_srt(result)
+        status.info("Generating subtitle file...")
+        srt_text = convert_in_srt(result)
 
-    srt_path = "captions/output.srt"
+        srt_path = "captions/output.srt"
 
-    with open(srt_path, "w", encoding="utf-8") as f:
-        f.write(srt_text)
+        with open(srt_path, "w", encoding="utf-8") as f:
+            f.write(srt_text)
 
-    progress.progress(75)
+        progress.progress(75)
 
-    status.info("Burning subtitles into video...")
+        status.info("Burning subtitles into video...")
 
-    ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
+        ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
+        output_video = "video/output_video.mp4"
 
-    output_video = "video/output_video.mp4"
-
-    burn_subtitles(
-        video_path,
-        srt_path,
-        output_video,
-        ffmpeg_path
-    )
-
-    progress.progress(100)
-
-    status.success("Done!")
-
-    st.success("Caption generation completed.")
-
-    with open(srt_path, "rb") as file:
-        st.download_button(
-            "📥 Download SRT",
-            file,
-            file_name="output.srt"
+        burn_subtitles(
+            video_path,
+            srt_path,
+            output_video,
+            ffmpeg_path
         )
 
-    with open(output_video, "rb") as file:
-        st.download_button(
-            "📥 Download Captioned Video",
-            file,
-            file_name="captioned_video.mp4"
-        )
+        progress.progress(100)
+        status.success("Done!")
+        st.success("Caption generation completed.")
 
-    st.video(output_video)
+        with open(srt_path, "rb") as file:
+            st.download_button(
+                "📥 Download SRT",
+                file,
+                file_name="output.srt"
+            )
+
+        with open(output_video, "rb") as file:
+            st.download_button(
+                "📥 Download Captioned Video",
+                file,
+                file_name="captioned_video.mp4"
+            )
+
+        st.video(output_video)
+
+    except Exception as e:
+        progress.empty()
+        status.error(f"An error occurred: {e}")
+        st.error("Please verify your video file and try again. Using the 'tiny' model is recommended to avoid resource limits.")
