@@ -1,4 +1,5 @@
 import os
+import shutil
 import streamlit as st
 
 from extract_audio import extract_audio
@@ -65,7 +66,7 @@ if generate and uploaded_video:
 
     status.info("Burning subtitles into video...")
 
-    ffmpeg_path = r"C:\ffmpeg-2026-07-06-git-c6498178bb-essentials_build\bin\ffmpeg.exe"
+    ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
 
     output_video = "video/output_video.mp4"
 

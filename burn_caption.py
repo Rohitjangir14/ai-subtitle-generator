@@ -1,9 +1,19 @@
 
 import subprocess
 import os
+import shutil
 
 
 def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
+
+    # FFmpeg's subtitles filter requires backslashes to be forward slashes,
+    # and any drive letter colon (e.g. C:) to be escaped as C\:.
+    srt_path_fixed = srt_path.replace('\\', '/')
+    if ':' in srt_path_fixed:
+        srt_path_fixed = srt_path_fixed.replace(':', '\\:')
+    
+    # Escape single quotes in path if any
+    srt_path_fixed = srt_path_fixed.replace("'", r"\'")
 
     command = [
         ffmpeg_path,
@@ -11,7 +21,7 @@ def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
         "-i",
         video_path,
         "-vf",
-        f"subtitles='{srt_path}'",
+        f"subtitles='{srt_path_fixed}'",
         output_path,
     ]
 
@@ -29,7 +39,7 @@ def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
 
 if __name__ == "__main__":
 
-    ffmpeg_path = r"C:\ffmpeg-2026-07-06-git-c6498178bb-essentials_build\bin\ffmpeg.exe"
+    ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
 
     video_file = r"video\index.mp4"
     srt_file = "captions/output.srt"
