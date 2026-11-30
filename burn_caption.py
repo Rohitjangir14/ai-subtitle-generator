@@ -1,28 +1,28 @@
 
-import subprocess
-import os
 import shutil
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
 
-    # FFmpeg's subtitles filter requires backslashes to be forward slashes,
-    # and any drive letter colon (e.g. C:) to be escaped as C\:.
-    srt_path_fixed = srt_path.replace('\\', '/')
-    if ':' in srt_path_fixed:
-        srt_path_fixed = srt_path_fixed.replace(':', '\\:')
-    
-    # Escape single quotes in path if any
-    srt_path_fixed = srt_path_fixed.replace("'", r"\'")
+    video_path = Path(video_path).resolve()
+    srt_path = Path(srt_path).resolve()
+    output_path = Path(output_path).resolve()
+    ffmpeg_executable = Path(ffmpeg_path)
+    if ffmpeg_executable.is_file():
+        ffmpeg_path = str(ffmpeg_executable.resolve())
 
     command = [
         ffmpeg_path,
+        "-hide_banner",
         "-y",
         "-i",
-        video_path,
+        str(video_path),
         "-vf",
-        f"subtitles='{srt_path_fixed}'",
-        output_path,
+        "subtitles=captions.srt",
+        str(output_path),
     ]
 
     print("Running command:\n")
@@ -30,7 +30,10 @@ def burn_subtitles(video_path, srt_path, output_path, ffmpeg_path):
     print()
 
     try:
-        subprocess.run(command, check=True)
+        # Keep arbitrary filenames and drive-letter paths out of FFmpeg's filter expression.
+        with TemporaryDirectory(prefix="ffmpeg-subtitles-") as filter_dir:
+            shutil.copyfile(srt_path, Path(filter_dir) / "captions.srt")
+            subprocess.run(command, cwd=filter_dir, check=True)
         print("\nSubtitle burned successfully!")
 
     except subprocess.CalledProcessError as e:

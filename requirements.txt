@@ -1,3 +1,4 @@
 openai-whisper
-moviepy
+moviepy>=2
 srt
+streamlit
